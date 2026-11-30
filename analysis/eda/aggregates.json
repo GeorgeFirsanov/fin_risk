@@ -1,0 +1,56 @@
+{
+  "cohorts": {
+    "years": [2022, 2023, 2024, 2025, 2026],
+    "bad": [25, 295, 505, 745, 439],
+    "good": [13, 202, 407, 715, 432]
+  },
+  "snapshot_coverage_pct": {
+    "DaData": [100.0, 100.0],
+    "ФНС · уплаченные налоги": [96.6, 94.1],
+    "ФНС · численность": [84.3, 90.9],
+    "Арбитраж · есть дела": [71.9, 52.6],
+    "ФНС · спецрежимы": [25.0, 54.3],
+    "ФНС · задолженность": [47.1, 28.3],
+    "ФНС · нарушения": [2.8, 1.2],
+    "ФНС · дисквалификация": [0.1, 0.2]
+  },
+  "rfsd": {
+    "rows_by_type": {
+      "Сданный отчёт": 12316,
+      "Восстановленные значения": 499,
+      "Строка из нулей": 445,
+      "Пустая строка": 845
+    },
+    "companies_with_rows": 1968,
+    "companies_with_years_known_before_risk": 1844,
+    "companies_with_filed_before_risk": 1801,
+    "companies_with_two_reports": {
+      "Дата риска": [1218, 1612],
+      "За 2 года": [167, 1284]
+    },
+    "rows_known_before_risk": 10877,
+    "filed_before_risk": 9672,
+    "restored_values_known_after_risk": 11
+  },
+  "quality": {
+    "firms_arbitr_snapshot": 1444,
+    "firms_arbitr_before_risk": 1165,
+    "cases_through_risk_day": 10323,
+    "cases_on_risk_day": 10,
+    "dadata_updated_after_risk": 1627,
+    "dadata_non_active_bad": 127,
+    "dadata_non_active_good": 0,
+    "paytax_missing_bad": 68,
+    "headcount_missing_bad": 315,
+    "headcount_zero_bad": 106,
+    "form4_at_base_year_bad": 218,
+    "comparison_fields_in_rfsd_bank_pct": {
+      "Итог баланса": 99.84,
+      "Капитал": 99.89,
+      "Выручка": 99.93,
+      "Чистая прибыль · полная форма": 86.70
+    },
+    "entirely_missing_snapshot_columns": 6,
+    "constant_snapshot_columns": 9
+  }
+}

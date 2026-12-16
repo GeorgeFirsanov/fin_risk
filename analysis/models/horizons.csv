@@ -1,0 +1,16 @@
+model,horizon,scope,group,risk_n,risk_found,risk_share,bg_n,bg_selected,bg_share
+logistic,0,age_2plus,all,957,114,0.11912226,102316,1023,0.00999844
+logistic,0,all,all,1177,128,0.10875106,117700,1177,0.01000000
+logistic,0,all,revenue_group=10m_50m,255,5,0.01960784,21868,156,0.00713371
+logistic,0,all,revenue_group=120m_800m,309,63,0.20388350,9139,418,0.04573805
+logistic,0,all,revenue_group=50m_120m,249,42,0.16867470,9270,496,0.05350593
+logistic,0,all,revenue_group=800m_2b,37,14,0.37837838,1393,91,0.06532663
+logistic,0,all,revenue_group=from_2b,13,4,0.30769231,906,16,0.01766004
+logistic,0,all,revenue_group=no_base_year,120,0,0.00000000,14332,0,0.00000000
+logistic,0,all,revenue_group=no_revenue,65,0,0.00000000,25889,0,0.00000000
+logistic,0,all,revenue_group=under_10m,129,0,0.00000000,34903,0,0.00000000
+boosting,0,all,all,1177,140,0.11894647,117700,1177,0.01000000
+boosting,0,all,base_simplified=0.0,409,51,0.12469438,36648,377,0.01028706
+boosting,0,all,base_simplified=1.0,648,89,0.13734568,66720,800,0.01199041
+logistic,1,age_2plus,all,957,91,0.09508882,102316,1023,0.00999844
+logistic,2,age_2plus,all,957,72,0.07523511,102316,1023,0.00999844

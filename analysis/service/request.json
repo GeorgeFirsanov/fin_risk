@@ -1,0 +1,32 @@
+{
+  "slices": [
+    {
+      "as_of": "2026-04-15",
+      "revenue_group": "10m_50m",
+      "features": {
+        "fin_not_filed_years_last": 1,
+        "fin_equity_share": 0.02,
+        "fin_sales_margin": 0.015,
+        "fin_revenue_growth": 2.4,
+        "fin_pl_filled_sides": "both"
+      }
+    },
+    {
+      "as_of": "2025-04-15",
+      "revenue_group": "50m_120m",
+      "features": {
+        "fin_not_filed_years_last": 0,
+        "fin_equity_share": 0.32,
+        "fin_sales_margin": 0.08,
+        "fin_revenue_growth": 1.15,
+        "fin_pl_filled_sides": "both",
+        "fin_cf_filled_sides": "both"
+      }
+    },
+    {
+      "as_of": "2024-04-15",
+      "revenue_group": "no_base_year",
+      "features": {}
+    }
+  ]
+}

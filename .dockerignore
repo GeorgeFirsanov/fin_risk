@@ -1,0 +1,9 @@
+**
+!requirements-models.txt
+!requirements-service.txt
+!src/
+!src/models/
+!src/models/*.py
+!src/service/
+!src/service/*.py
+**/__pycache__/

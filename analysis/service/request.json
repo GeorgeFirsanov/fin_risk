@@ -1,0 +1,23 @@
+{
+  "threshold": 4,
+  "slices": [
+    {
+      "as_of": "2026-04-15",
+      "criteria_count": 5,
+      "revenue_group": "10m_50m",
+      "fin_not_filed_years_last": 1
+    },
+    {
+      "as_of": "2025-04-15",
+      "criteria_count": 3,
+      "revenue_group": "50m_120m",
+      "fin_not_filed_years_last": 0
+    },
+    {
+      "as_of": "2024-04-15",
+      "criteria_count": 0,
+      "revenue_group": "no_base_year",
+      "fin_not_filed_years_last": null
+    }
+  ]
+}

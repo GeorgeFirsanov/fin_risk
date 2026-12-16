@@ -1,0 +1,7 @@
+feature,direction,cutoff,k
+fin_equity_share,low,0.00655469,3
+fin_fixed_assets_inventory_to_revenue,low,0.00000000,3
+fin_cash_to_revenue,low,0.00202020,3
+fin_sales_margin,low,0.00036864,3
+fin_revenue_to_assets,high,4.54854728,3
+fin_revenue_growth,high,1.70588235,3

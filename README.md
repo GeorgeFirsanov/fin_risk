@@ -43,32 +43,43 @@ python -m venv .venv
 
 ## Локальный сервис
 
-Из корня проекта установите зависимости и запустите API.
+Из корня проекта установите зависимости и запустите API. При старте загружаются
+все три [обученные модели](analysis/models/README.md).
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -r requirements-service.txt
+$env:OMP_NUM_THREADS = '1'
 .\.venv\Scripts\python.exe -m uvicorn src.service.api:app --host 127.0.0.1 --port 8000
 ```
 
 ### Проверка запроса
 
 1. Откройте [документацию API](http://127.0.0.1:8000/docs).
-2. Разверните `POST /v1/predict` и нажмите **Try it out**.
-3. Вставьте содержимое [request.json](analysis/service/request.json) в поле
-   **Request body** и нажмите **Execute**.
+2. Выберите маршрут из таблицы и нажмите **Try it out**.
+3. Скопируйте пример в поле **Request body** и нажмите **Execute**.
 
-В разделе **Server response** появится код `200`. Для этого примера `count`
-вернёт счёт 5 и `selected: true`, а `count_with_conditions` — счёт 3
-и `selected: false`.
+| Маршрут | Модель | Пример запроса |
+|---|---|---|
+| `POST /v1/predict` | Градиентный бустинг | [request.json](analysis/service/request.json) |
+| `POST /v1/predict/logistic` | Логистическая регрессия | [request_logistic.json](analysis/service/request_logistic.json) |
+| `POST /v1/predict/logistic-without-late` | Логистическая регрессия без поздних критериев | [request_logistic.json](analysis/service/request_logistic.json) |
 
-Тот же запрос можно выполнить из второго окна PowerShell в корне проекта.
+В ответе `model` указывает модель, `score` содержит максимальный балл компании,
+а `slices` — баллы на каждую дату. Для среза с `no_base_year` балл равен `null`.
+
+Запросы из второго окна PowerShell в корне проекта.
 
 ```powershell
 curl.exe --fail http://127.0.0.1:8000/v1/predict -H 'Content-Type: application/json' --data-binary '@analysis/service/request.json'
+curl.exe --fail http://127.0.0.1:8000/v1/predict/logistic -H 'Content-Type: application/json' --data-binary '@analysis/service/request_logistic.json'
+curl.exe --fail http://127.0.0.1:8000/v1/predict/logistic-without-late -H 'Content-Type: application/json' --data-binary '@analysis/service/request_logistic.json'
 ```
 
-Запрос принимает 1–3 среза одной компании с готовыми признаками и порог 4 или 5.
-Без применимых срезов правило возвращает `score: null` и `selected: false`.
+Запрос принимает 1–3 среза одной компании. Для каждого среза укажите `as_of`,
+`revenue_group` и словарь `features`. Бустинг принимает значения финансовых
+признаков и трактует пропуски как отсутствующие значения. Логистические модели
+принимают логические значения критериев. Пропущенный критерий считается
+несработавшим. Критерий вне схемы выбранной модели приводит к ответу `422`.
 
 Запуск в Docker при работающем Docker Engine.
 
@@ -77,7 +88,7 @@ docker build -t fin-risk-mvp .
 docker run --rm -p 127.0.0.1:8000:8000 fin-risk-mvp
 ```
 
-Тесты API и бейзлайна после установки `requirements-service.txt` и
+Тесты API и моделей после установки `requirements-service.txt` и
 `requirements-dev.txt`.
 
 ```powershell

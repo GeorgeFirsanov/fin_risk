@@ -46,13 +46,19 @@ def main() -> None:
     """Читает демонстрационный запрос и сохраняет результаты сценариев в CSV."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--url", default="http://127.0.0.1:8000/v1/predict", help="Адрес API.")
+    parser.add_argument(
+        "--request",
+        type=Path,
+        default=Path(__file__).with_name("request.json"),
+        help="Файл с примером запроса для выбранной модели.",
+    )
     parser.add_argument("--requests", type=int, default=600, help="Запросов на сценарий.")
     parser.add_argument("--concurrency", nargs="+", type=int, default=[1, 8, 16])
     parser.add_argument("--output", type=Path, required=True, help="Путь к CSV с результатами.")
     args = parser.parse_args()
     if min(args.concurrency) < 1 or args.requests < max(args.concurrency):
         parser.error("Число запросов должно быть не меньше положительного числа клиентов.")
-    payload = Path(__file__).with_name("request.json").read_bytes()
+    payload = args.request.read_bytes()
     for _ in range(20):
         if send_request(args.url, payload) is None:
             parser.exit(1, "Не удалось выполнить запрос при прогреве сервиса.\n")

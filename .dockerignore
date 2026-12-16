@@ -6,4 +6,9 @@
 !src/models/*.py
 !src/service/
 !src/service/*.py
+!analysis/
+!analysis/models/
+!analysis/models/boosting.joblib
+!analysis/models/logistic.joblib
+!analysis/models/logistic_without_late.joblib
 **/__pycache__/

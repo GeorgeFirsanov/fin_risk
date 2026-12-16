@@ -72,7 +72,10 @@ def predict_rows(model: Pipeline, rows: pd.DataFrame) -> pd.Series:
     """Возвращает баллы срезов в порядке входных строк и пропуски без базового отчёта."""
     scores = pd.Series(np.nan, index=rows.index)
     available = rows["revenue_group"].ne("no_base_year")
-    scores.loc[available] = model.predict_proba(rows.loc[available, model.feature_names_in_])[:, 1]
+    if available.any():
+        scores.loc[available] = model.predict_proba(rows.loc[available, model.feature_names_in_])[
+            :, 1
+        ]
     return scores
 
 
